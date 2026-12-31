@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight-gold">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Happy New Year 2027, Mere Pyare Bubu 💖✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root, [data-theme="midnight-gold"] {
+      --bg-deep: #07050c;
+      --bg-surface: rgba(18, 13, 28, 0.78);
+      --bg-surface-strong: rgba(14, 10, 22, 0.94);
+      --gold: #e8c47c;
+      --gold-deep: #c49543;
+      --rose: #ff5c97;
+      --text-main: #faf5ec;
+      --text-muted: rgba(250, 245, 236, 0.74);
+      --border-ornate: rgba(232, 196, 124, 0.34);
+      --glow-soft: rgba(232, 196, 124, 0.32);
+    }
+    [data-theme="crimson-rose"] {
+      --bg-deep: #14060d;
+      --bg-surface: rgba(34, 10, 22, 0.8);
+      --bg-surface-strong: rgba(26, 7, 17, 0.95);
+      --gold: #f4b8c8;
+      --gold-deep: #d47490;
+      --rose: #ff5c97;
+      --text-main: #fff4f6;
+      --text-muted: rgba(255, 244, 246, 0.75);
+      --border-ornate: rgba(244, 184, 200, 0.35);
+      --glow-soft: rgba(255, 92, 151, 0.34);
+    }
+    [data-theme="starlight-navy"] {
+      --bg-deep: #060b18;
+      --bg-surface: rgba(13, 22, 44, 0.8);
+      --bg-surface-strong: rgba(9, 15, 32, 0.95);
+      --gold: #e8c47c;
+      --gold-deep: #94a3b8;
+      --rose: #7dd3fc;
+      --text-main: #f5f8ff;
+      --text-muted: rgba(245, 248, 255, 0.74);
+      --border-ornate: rgba(203, 213, 225, 0.32);
+      --glow-soft: rgba(125, 211, 252, 0.28);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      width: 100%; min-height: 100%;
+      background: var(--bg-deep); color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      transition: background 0.8s ease, color 0.8s ease;
+    }
+    .font-display { font-family: 'Cinzel Decorative', 'Playfair Display', serif; }
+    .font-serif { font-family: 'Playfair Display', Georgia, serif; }
+    .font-letter { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-note { font-family: 'Caveat', cursive; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+
+    #living-sky {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background: radial-gradient(ellipse at 50% 25%, #18102e 0%, #05040a 78%);
+    }
+    #weather-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 42; pointer-events: none; }
+
+    #top-hud {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 14px;
+      background: rgba(6, 5, 11, 0.68); backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-ornate);
+    }
+    .hud-group { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .hud-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      min-height: 36px; padding: 5px 12px; border-radius: 999px;
+      background: var(--bg-surface); border: 1px solid var(--border-ornate);
+      color: var(--text-main); font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .hud-icon { width: 36px; height: 36px; padding: 0; justify-content: center; font-size: 15px; }
+
+    #hint-pill {
+      position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 56;
+      padding: 10px 24px; border-radius: 999px;
+      background: rgba(14, 11, 22, 0.94); border: 2px solid var(--gold); color: var(--gold);
+      font-size: clamp(13px, 1.25vw, 16px); font-weight: 700;
+      max-width: min(92vw, 820px); text-align: center; pointer-events: none;
+    }
+
+    #music-dock {
+      position: fixed; top: 64px; right: 12px; z-index: 70;
+      width: min(350px, calc(100vw - 24px));
+      background: var(--bg-surface-strong); backdrop-filter: blur(22px);
+      border: 1px solid var(--border-ornate); border-radius: 20px; padding: 14px;
+      box-shadow: 0 22px 55px rgba(0,0,0,0.72);
+      transition: opacity 0.3s, transform 0.3s ease;
+    }
+    #music-dock.hidden-dock { opacity: 0; pointer-events: none; transform: translateY(-10px) scale(0.95); }
+
+    #stage-container {
+      position: relative; z-index: 10; width: 100%; min-height: 100vh;
+      padding: 114px 18px 48px;
+      display: flex; flex-direction: column; align-items: center; gap: 18px;
+    }
+    .scene { display: none; width: 100%; max-width: 1120px; }
+    .scene.active { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+
+    #quest-bar {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      flex-wrap: wrap; max-width: 980px; width: 100%;
+      padding: 8px 14px; border-radius: 999px;
+      background: rgba(14, 11, 22, 0.72); border: 1px solid var(--border-ornate);
+    }
+    .quest-step {
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      color: var(--text-muted); cursor: pointer;
+    }
+    .quest-step.active-quest { color: #140f08; background: linear-gradient(135deg, var(--gold), var(--gold-deep)); }
+    .quest-step.done-quest { color: var(--gold); border: 1px solid var(--gold); }
+
+    .glass-card {
+      width: 100%; background: var(--bg-surface); backdrop-filter: blur(18px);
+      border: 1px solid var(--border-ornate); border-radius: 24px; padding: 22px;
+      box-shadow: 0 18px 48px rgba(0,0,0,0.52);
+    }
+    .scene-header { text-align: center; max-width: 740px; }
+    .scene-badge {
+      display: inline-block; padding: 4px 14px; border-radius: 999px;
+      border: 1px solid var(--border-ornate); background: rgba(232,196,124,0.1);
+      color: var(--gold); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 8px;
+    }
+    .scene-title {
+      font-size: clamp(1.6rem, 4.4vw, 2.8rem); line-height: 1.16;
+      background: linear-gradient(135deg, #fff 15%, var(--gold) 85%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 6px;
+    }
+    .scene-sub { color: var(--text-muted); font-size: 14px; line-height: 1.55; }
+
+    .btn-luxury {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 46px; padding: 11px 24px; border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+      color: #140f08; font-weight: 800; font-size: 14px; border: none; cursor: pointer;
+      box-shadow: 0 8px 24px var(--glow-soft);
+    }
+    .btn-ghost {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 42px; padding: 8px 16px; border-radius: 999px;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border-ornate);
+      color: var(--text-main); font-weight: 600; font-size: 13px; cursor: pointer;
+    }
+
+    .couple-badge-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+    .couple-pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--gold); font-size: 12px;
+    }
+
+    .cinema-frame {
+      position: relative; width: 100%; max-width: 720px; aspect-ratio: 16 / 10;
+      border-radius: 22px; overflow: hidden; margin: 0 auto; border: 1.5px solid var(--gold);
+      background: #100b1a;
+    }
+    .cinema-frame-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .cinema-bokeh {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(180deg, rgba(6,5,11,0.12) 0%, rgba(6,5,11,0.78) 100%);
+    }
+    .cinema-caption { position: absolute; bottom: 0; left: 0; right: 0; z-index: 5; padding: 18px 20px; }
+    .cinema-caption-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: #fff; }
+    .cinema-caption-sub { font-size: 12.5px; color: rgba(255,255,255,0.85); margin-top: 3px; }
+
+    .parchment-letter {
+      background: linear-gradient(180deg, #fcf6e8 0%, #f3e6cc 100%);
+      color: #2b2118; border-radius: 18px; padding: clamp(22px, 4.5vw, 40px);
+      border: 3px double #b68d40; line-height: 1.82; font-size: 18px; max-width: 740px; width: 100%;
+    }
+    .vip-pass {
+      width: 100%; max-width: 580px; border-radius: 22px; padding: 24px;
+      background: linear-gradient(135deg, #12101a 0%, #09080e 55%, #1d1626 100%);
+      border: 2px solid var(--gold);
+    }
+
+    #toast-bar {
+      position: fixed; top: 108px; left: 50%; transform: translateX(-50%); z-index: 110;
+      padding: 9px 18px; border-radius: 999px; background: var(--bg-surface-strong);
+      border: 1.5px solid var(--gold); color: var(--gold); font-weight: 700; font-size: 12.5px;
+      opacity: 0; pointer-events: none; transition: opacity 0.3s;
+    }
+    #toast-bar.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <!-- Direct MP3 + fallback to local song.mp3 if you upload one in the folder -->
+  <audio id="bg-song" src="https://files.catbox.moe/44i62m.mp3" loop preload="auto" playsinline></audio>
+  <div id="living-sky"></div>
+  <canvas id="weather-canvas"></canvas>
+  <div id="toast-bar">✨ Ready</div>
+
+  <header id="top-hud">
+    <div class="hud-group">
+      <div id="chapter-pill" class="hud-pill font-mono">WELCOME · 2027</div>
+    </div>
+    <div class="hud-group">
+      <button class="hud-pill" onclick="toggleMusicDock()">🎧 Mr. Vazani 💖</button>
+      <button class="hud-pill hud-icon" title="Switch Theme" onclick="cycleTheme()">🎨</button>
+    </div>
+  </header>
+
+  <div id="hint-pill">💖 Oye mere pyare Bubu! Tap “Chalo Shuru Karein, Meri Jaan ✨” to start!</div>
+
+  <aside id="music-dock" class="hidden-dock">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <strong style="color:var(--gold);font-size:13.5px;">🎧 Mr. Vazani 💖</strong>
+      <button class="btn-ghost" style="min-height:28px;padding:2px 10px;font-size:11px;" onclick="toggleMusicDock()">Close ✕</button>
+    </div>
+    <iframe style="border-radius:12px;width:100%;height:170px;border:none;margin-bottom:10px;"
+      src="https://www.youtube.com/embed/zgwFIVjQINQ?rel=0&modestbranding=1&loop=1&playlist=zgwFIVjQINQ"
+      title="Door Akhiyon Se" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    <button class="btn-ghost" style="width:100%;" onclick="toggleAudio()">▶️ Play / Pause Door Akhiyon Se</button>
+  </aside>
+
+  <main id="stage-container">
+    <div id="quest-bar"></div>
+
+    <!-- WELCOME -->
+    <section id="scene-welcome" class="scene active">
+      <div class="glass-card" style="padding:32px 24px;text-align:center;border:2px solid var(--gold);">
+        <span class="scene-badge font-mono">🎆 12:00 AM · SIRF MERE BUBU KE LIYE 🎆</span>
+        <h1 class="scene-title font-display">HAPPY NEW YEAR 2027<br/>MERE PYARE BUBU!! 💖✨</h1>
+        <p class="font-serif" style="font-style:italic;font-size:1.3rem;color:var(--gold);margin:10px 0;">
+          “Oye mere shundru, mere jigar ka tukda, mere kaju katli, mere barfi… aa gaya naya saal!!”
+        </p>
+        <p class="scene-sub" style="max-width:680px;margin:0 auto 14px;">
+          Suno meri jaan, maine yeh poori duniya sirf tumhare liye banayi hai—2027 mein mere <strong>shona mona jadu tona</strong> ko duniya ki saari jeet, sukoon, mast neend aur bina tension wali khushiyan milein.
+        </p>
+        <div class="couple-badge-row" style="margin-bottom:18px;">
+          <span class="couple-pill">👑 <strong>Tumhari Divya</strong> · Rapunzel Vibes</span>
+          <span class="couple-pill">🕶️ <strong>Mere Shundru (Bubu)</strong> · Flynn Rider Charm</span>
+        </div>
+        <button class="btn-luxury" style="font-size:16px;padding:14px 32px;" onclick="startExperience()">Chalo Shuru Karein, Meri Jaan ✨</button>
+      </div>
+    </section>
+
+    <!-- STOP 1: BOAT -->
+    <section id="scene-stop-1" class="scene">
+      <div class="scene-header">
+        <span class="scene-badge font-mono">STOP 01 · LANTERN BOAT</span>
+        <h2 class="scene-title font-display">Sunset Yacht &amp; Pearl Quest</h2>
+        <p class="scene-sub">Keyboard ke <strong>⬅️ / ➡️</strong> ya buttons se boat chalao aur <strong>5 pearls</strong> pakdo ✨</p>
+      </div>
+      <div class="glass-card" style="text-align:center;">
+        <div class="font-mono" style="color:var(--gold);margin-bottom:10px;">PEARLS: <span id="pearl-score">0</span> / 5</div>
+        <canvas id="yacht-canvas" style="width:100%;height:340px;border-radius:16px;border:2px solid var(--gold);display:block;"></canvas>
+        <div style="display:flex;justify-content:center;gap:12px;margin-top:14px;flex-wrap:wrap;">
+          <button class="btn-ghost" onpointerdown="Yacht.steer(-1)" onpointerup="Yacht.steer(0)">⬅️ Left</button>
+          <button class="btn-ghost" onpointerdown="Yacht.steer(1)" onpointerup="Yacht.steer(0)">Right ➡️</button>
+          <button class="btn-luxury" onclick="goToScene('stop-2')">Next: Floral Arch →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STOP 2: PHOTO 1 (snooker.jpeg) -->
+    <section id="scene-stop-2" class="scene">
+      <div class="scene-header">
+        <span class="scene-badge font-mono">STOP 02 · AURA DECODER</span>
+        <h2 class="scene-title font-display">Mere Shundru’s Focus</h2>
+      </div>
+      <div class="cinema-frame">
+        <img class="cinema-frame-img" src="snooker.jpeg" alt="Dhawal Snooker Portrait" onerror="this.style.display='none'" />
+        <div class="cinema-bokeh"></div>
+        <div class="cinema-caption">
+          <div class="cinema-caption-title">Sharp Mind · Unmatched Aura</div>
+          <div class="cinema-caption-sub">“Mere jigar ka tukda, focus ho toh aisa!”</div>
+        </div>
+      </div>
+      <button class="btn-luxury" onclick="goToScene('stop-3')">Next: Coastal Drive →</button>
+    </section>
+
+    <!-- STOP 3: PHOTO 2 (white.jpeg) -->
+    <section id="scene-stop-3" class="scene">
+      <div class="scene-header">
+        <span class="scene-badge font-mono">STOP 03 · FLYNN RIDER CHARM</span>
+        <h2 class="scene-title font-display">Coastal Road Drive-In</h2>
+      </div>
+      <div class="cinema-frame">
+        <img class="cinema-frame-img" src="white.jpeg" alt="Dhawal Car Portrait" onerror="this.style.display='none'" />
+        <div class="cinema-bokeh"></div>
+        <div class="cinema-caption">
+          <div class="cinema-caption-title">Main Character Energy</div>
+          <div class="cinema-caption-sub">“Mere kaju katli, 2027 mein saari roads tumhari!”</div>
+        </div>
+      </div>
+      <button class="btn-luxury" onclick="goToScene('stop-4')">Next: Portrait →</button>
+    </section>
+
+    <!-- STOP 4: PORTRAIT (potrait.jpeg) -->
+    <section id="scene-stop-4" class="scene">
+      <div class="scene-header">
+        <span class="scene-badge font-mono">STOP 04 · KEEPSAKE</span>
+        <h2 class="scene-title font-display">My Favorite Frame</h2>
+      </div>
+      <div class="cinema-frame">
+        <img class="cinema-frame-img" src="potrait.jpeg" alt="Dhawal Portrait" onerror="this.style.display='none'" />
+        <div class="cinema-bokeh"></div>
+        <div class="cinema-caption">
+          <div class="cinema-caption-title">1 of 1 — Built Different</div>
+          <div class="cinema-caption-sub">“Mere barfi, hamesha aise hi chamakte raho.”</div>
+        </div>
+      </div>
+      <button class="btn-luxury" onclick="goToScene('finale')">Next: Royal Letter &amp; Finale →</button>
+    </section>
+
+    <!-- FINALE -->
+    <section id="scene-finale" class="scene">
+      <div class="scene-header">
+        <span class="scene-badge font-mono">12:00 AM · GRAND FINALE</span>
+        <h2 class="scene-title font-display">Happy New Year 2027, Bubu ✨</h2>
+      </div>
+      <article class="parchment-letter font-letter">
+        <p><strong>Mere Pyare Bubu,</strong></p>
+        <p style="margin-top:10px;">2027 aa gaya hai aur dil se bas yahi dua hai ki mere shundru ko har din sukoon, respect, acchi sehat aur badi kamyabi mile. Bina kisi drama ya pressure ke—main hamesha tumhare saath hoon.</p>
+        <p style="margin-top:12px;"><em>Always yours,</em><br/><strong>Divya 💖</strong></p>
+      </article>
+      <div class="vip-pass">
+        <div class="font-mono" style="color:var(--gold);font-size:12px;">BUBU’S 2027 ALL-ACCESS PEACE PASS</div>
+        <ul style="list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:6px;font-size:14px;">
+          <li>✓ Zero-Stress Evenings &amp; Pure Sukoon</li>
+          <li>✓ Loudest Cheerleader for Every Win</li>
+          <li>✓ Unlimited Chess Rematches ♟️</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const SCENES = ['welcome', 'stop-1', 'stop-2', 'stop-3', 'stop-4', 'finale'];
+    const LABELS = { welcome: 'Start', 'stop-1': '1·Boat', 'stop-2': '2·Aura', 'stop-3': '3·Drive', 'stop-4': '4·Frame', finale: 'Finale' };
+    let current = 'welcome';
+
+    function toast(msg) {
+      const el = document.getElementById('toast-bar');
+      el.textContent = msg; el.classList.add('show');
+      clearTimeout(window.__t); window.__t = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+    function toggleMusicDock() { document.getElementById('music-dock').classList.toggle('hidden-dock'); }
+    function toggleAudio() {
+      const a = document.getElementById('bg-song');
+      if (a.paused) { a.volume = 0.85; a.play().then(() => toast('🎶 Door Akhiyon Se playing!')).catch(() => toast('Tap again to allow audio')); }
+      else { a.pause(); toast('⏸️ Paused'); }
+    }
+    function startExperience() {
+      const a = document.getElementById('bg-song');
+      a.volume = 0.85; a.play().catch(() => {});
+      goToScene('stop-1');
+    }
+    function renderQuest() {
+      document.getElementById('quest-bar').innerHTML = SCENES.map(id =>
+        `<button class="quest-step ${id === current ? 'active-quest' : ''}" onclick="goToScene('${id}')">${LABELS[id]}</button>`
+      ).join('');
+    }
+    function goToScene(id) {
+      current = id;
+      document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+      document.getElementById('scene-' + id)?.classList.add('active');
+      document.getElementById('chapter-pill').textContent = id.toUpperCase();
+      renderQuest();
+      if (id === 'stop-1') Yacht.start();
+    }
+    const THEMES = ['midnight-gold', 'crimson-rose', 'starlight-navy'];
+    function cycleTheme() {
+      const cur = document.documentElement.getAttribute('data-theme') || 'midnight-gold';
+      const next = THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length];
+      document.documentElement.setAttribute('data-theme', next);
+      toast('🎨 Theme: ' + next);
+    }
+
+    const Yacht = (() => {
+      const c = document.getElementById('yacht-canvas'), g = c.getContext('2d');
+      let bx = 0.5, dir = 0, pearls = [], score = 0, running = false, t = 0;
+      window.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') dir = -1; if (e.key === 'ArrowRight') dir = 1; });
+      window.addEventListener('keyup', () => { dir = 0; });
+      function loop() {
+        if (current !== 'stop-1') { running = false; return; }
+        t += 0.04; const W = c.width, H = c.height;
+        bx = Math.max(0.1, Math.min(0.9, bx + dir * 0.02));
+        g.fillStyle = '#120d26'; g.fillRect(0, 0, W, H);
+        const boatX = bx * W, boatY = H * 0.8;
+        pearls.forEach(p => {
+          if (p.got) return; p.y += 0.005; if (p.y > 1) { p.y = 0; p.x = 0.15 + Math.random() * 0.7; }
+          const px = p.x * W, py = p.y * H;
+          g.fillStyle = '#fff5cc'; g.beginPath(); g.arc(px, py, 10, 0, Math.PI * 2); g.fill();
+          if (Math.hypot(px - boatX, py - boatY) < 55) { p.got = true; score++; document.getElementById('pearl-score').textContent = score; toast(`🐬 Pearl ${score}/5!`); }
+        });
+        g.fillStyle = '#e8c47c'; g.beginPath(); g.moveTo(boatX - 45, boatY); g.lineTo(boatX + 45, boatY); g.lineTo(boatX + 30, boatY + 18); g.lineTo(boatX - 30, boatY + 18); g.closePath(); g.fill();
+        requestAnimationFrame(loop);
+      }
+      return {
+        start() {
+          c.width = c.clientWidth || 800; c.height = 340; score = 0;
+          pearls = Array.from({ length: 5 }, (_, i) => ({ x: 0.18 + i * 0.16, y: -i * 0.2, got: false }));
+          if (!running) { running = true; loop(); }
+        },
+        steer(d) { dir = d; }
+      };
+    })();
+    renderQuest();
+  </script>
+</body>
+</html>
