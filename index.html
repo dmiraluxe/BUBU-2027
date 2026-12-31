@@ -7,406 +7,722 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root, [data-theme="midnight-gold"] {
       --bg-deep: #07050c;
-      --bg-surface: rgba(18, 13, 28, 0.78);
-      --bg-surface-strong: rgba(14, 10, 22, 0.94);
+      --bg-surface: rgba(18, 13, 28, 0.84);
+      --bg-surface-strong: rgba(13, 9, 22, 0.96);
       --gold: #e8c47c;
       --gold-deep: #c49543;
       --rose: #ff5c97;
       --text-main: #faf5ec;
-      --text-muted: rgba(250, 245, 236, 0.74);
-      --border-ornate: rgba(232, 196, 124, 0.34);
-      --glow-soft: rgba(232, 196, 124, 0.32);
+      --text-muted: rgba(250, 245, 236, 0.76);
+      --border-ornate: rgba(232, 196, 124, 0.36);
+      --glow-soft: rgba(232, 196, 124, 0.34);
     }
     [data-theme="crimson-rose"] {
       --bg-deep: #14060d;
-      --bg-surface: rgba(34, 10, 22, 0.8);
-      --bg-surface-strong: rgba(26, 7, 17, 0.95);
+      --bg-surface: rgba(34, 10, 22, 0.84);
+      --bg-surface-strong: rgba(24, 7, 16, 0.96);
       --gold: #f4b8c8;
       --gold-deep: #d47490;
       --rose: #ff5c97;
       --text-main: #fff4f6;
-      --text-muted: rgba(255, 244, 246, 0.75);
-      --border-ornate: rgba(244, 184, 200, 0.35);
-      --glow-soft: rgba(255, 92, 151, 0.34);
+      --text-muted: rgba(255, 244, 246, 0.78);
+      --border-ornate: rgba(244, 184, 200, 0.38);
+      --glow-soft: rgba(255, 92, 151, 0.35);
     }
     [data-theme="starlight-navy"] {
       --bg-deep: #060b18;
-      --bg-surface: rgba(13, 22, 44, 0.8);
-      --bg-surface-strong: rgba(9, 15, 32, 0.95);
+      --bg-surface: rgba(13, 22, 44, 0.84);
+      --bg-surface-strong: rgba(9, 15, 32, 0.96);
       --gold: #e8c47c;
       --gold-deep: #94a3b8;
       --rose: #7dd3fc;
       --text-main: #f5f8ff;
-      --text-muted: rgba(245, 248, 255, 0.74);
-      --border-ornate: rgba(203, 213, 225, 0.32);
-      --glow-soft: rgba(125, 211, 252, 0.28);
+      --text-muted: rgba(245, 248, 255, 0.78);
+      --border-ornate: rgba(203, 213, 225, 0.35);
+      --glow-soft: rgba(125, 211, 252, 0.3);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    html, body {
-      width: 100%; min-height: 100%;
-      background: var(--bg-deep); color: var(--text-main);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      overflow-x: hidden;
-      transition: background 0.8s ease, color 0.8s ease;
-    }
+    html, body { width: 100%; min-height: 100%; background: var(--bg-deep); color: var(--text-main); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; overflow-x: hidden; }
     .font-display { font-family: 'Cinzel Decorative', 'Playfair Display', serif; }
     .font-serif { font-family: 'Playfair Display', Georgia, serif; }
     .font-letter { font-family: 'Cormorant Garamond', Georgia, serif; }
     .font-note { font-family: 'Caveat', cursive; }
     .font-mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
 
-    #living-sky {
-      position: fixed; inset: 0; z-index: 0; pointer-events: none;
-      background: radial-gradient(ellipse at 50% 25%, #18102e 0%, #05040a 78%);
-    }
-    #weather-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 42; pointer-events: none; }
+    #living-sky { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 22%, #24143d 0%, #090612 65%, #040308 100%); }
+    #weather-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 40; pointer-events: none; }
 
     #top-hud {
       position: fixed; top: 0; left: 0; right: 0; z-index: 60;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 10px 14px;
-      background: rgba(6, 5, 11, 0.68); backdrop-filter: blur(18px);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 10px 16px; background: rgba(7, 5, 13, 0.82); backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border-ornate);
     }
-    .hud-group { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .hud-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .hud-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      min-height: 36px; padding: 5px 12px; border-radius: 999px;
-      background: var(--bg-surface); border: 1px solid var(--border-ornate);
-      color: var(--text-main); font-size: 12px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 5px 13px;
+      border-radius: 999px; background: var(--bg-surface); border: 1px solid var(--border-ornate);
+      color: var(--text-main); font-size: 12px; font-weight: 700; cursor: pointer;
     }
-    .hud-icon { width: 36px; height: 36px; padding: 0; justify-content: center; font-size: 15px; }
+    .hud-pill:hover { border-color: var(--gold); box-shadow: 0 0 16px var(--glow-soft); }
 
     #hint-pill {
-      position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 56;
-      padding: 10px 24px; border-radius: 999px;
-      background: rgba(14, 11, 22, 0.94); border: 2px solid var(--gold); color: var(--gold);
-      font-size: clamp(13px, 1.25vw, 16px); font-weight: 700;
-      max-width: min(92vw, 820px); text-align: center; pointer-events: none;
+      position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 55;
+      padding: 10px 24px; border-radius: 999px; background: rgba(14, 10, 24, 0.94);
+      border: 2px solid var(--gold); color: var(--gold); font-size: clamp(13px, 1.3vw, 16px);
+      font-weight: 700; max-width: min(92vw, 840px); text-align: center; pointer-events: none;
     }
 
     #music-dock {
-      position: fixed; top: 64px; right: 12px; z-index: 70;
-      width: min(350px, calc(100vw - 24px));
-      background: var(--bg-surface-strong); backdrop-filter: blur(22px);
-      border: 1px solid var(--border-ornate); border-radius: 20px; padding: 14px;
-      box-shadow: 0 22px 55px rgba(0,0,0,0.72);
-      transition: opacity 0.3s, transform 0.3s ease;
+      position: fixed; top: 66px; right: 14px; z-index: 75; width: min(360px, calc(100vw - 28px));
+      background: var(--bg-surface-strong); border: 1.5px solid var(--gold); border-radius: 20px;
+      padding: 14px; box-shadow: 0 22px 55px rgba(0,0,0,0.78);
     }
-    #music-dock.hidden-dock { opacity: 0; pointer-events: none; transform: translateY(-10px) scale(0.95); }
+    #music-dock.hidden-dock { display: none; }
 
-    #stage-container {
-      position: relative; z-index: 10; width: 100%; min-height: 100vh;
-      padding: 114px 18px 48px;
-      display: flex; flex-direction: column; align-items: center; gap: 18px;
-    }
-    .scene { display: none; width: 100%; max-width: 1120px; }
-    .scene.active { display: flex; flex-direction: column; align-items: center; gap: 20px; }
-
-    #quest-bar {
-      display: flex; align-items: center; justify-content: center; gap: 6px;
-      flex-wrap: wrap; max-width: 980px; width: 100%;
-      padding: 8px 14px; border-radius: 999px;
-      background: rgba(14, 11, 22, 0.72); border: 1px solid var(--border-ornate);
-    }
-    .quest-step {
-      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
-      color: var(--text-muted); cursor: pointer;
-    }
+    #main-stage { position: relative; z-index: 10; width: 100%; min-height: 100vh; padding: 116px 18px 64px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+    #quest-bar { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; max-width: 1040px; width: 100%; padding: 8px 14px; border-radius: 999px; background: rgba(14, 11, 24, 0.8); border: 1px solid var(--border-ornate); }
+    .quest-step { padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700; color: var(--text-muted); background: transparent; border: 1px solid transparent; cursor: pointer; }
     .quest-step.active-quest { color: #140f08; background: linear-gradient(135deg, var(--gold), var(--gold-deep)); }
-    .quest-step.done-quest { color: var(--gold); border: 1px solid var(--gold); }
 
-    .glass-card {
-      width: 100%; background: var(--bg-surface); backdrop-filter: blur(18px);
-      border: 1px solid var(--border-ornate); border-radius: 24px; padding: 22px;
-      box-shadow: 0 18px 48px rgba(0,0,0,0.52);
-    }
-    .scene-header { text-align: center; max-width: 740px; }
-    .scene-badge {
-      display: inline-block; padding: 4px 14px; border-radius: 999px;
-      border: 1px solid var(--border-ornate); background: rgba(232,196,124,0.1);
-      color: var(--gold); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 8px;
-    }
-    .scene-title {
-      font-size: clamp(1.6rem, 4.4vw, 2.8rem); line-height: 1.16;
-      background: linear-gradient(135deg, #fff 15%, var(--gold) 85%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 6px;
-    }
-    .scene-sub { color: var(--text-muted); font-size: 14px; line-height: 1.55; }
+    .scene { display: none; width: 100%; max-width: 1140px; }
+    .scene.active { display: flex; flex-direction: column; align-items: center; gap: 20px; animation: fadeIn 0.45s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 
-    .btn-luxury {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      min-height: 46px; padding: 11px 24px; border-radius: 999px;
-      background: linear-gradient(135deg, var(--gold), var(--gold-deep));
-      color: #140f08; font-weight: 800; font-size: 14px; border: none; cursor: pointer;
-      box-shadow: 0 8px 24px var(--glow-soft);
-    }
-    .btn-ghost {
-      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      min-height: 42px; padding: 8px 16px; border-radius: 999px;
-      background: rgba(255,255,255,0.06); border: 1px solid var(--border-ornate);
-      color: var(--text-main); font-weight: 600; font-size: 13px; cursor: pointer;
-    }
+    .glass-card { width: 100%; background: var(--bg-surface); backdrop-filter: blur(18px); border: 1px solid var(--border-ornate); border-radius: 24px; padding: 22px; box-shadow: 0 18px 48px rgba(0,0,0,0.52); }
+    .scene-header { text-align: center; max-width: 760px; }
+    .scene-badge { display: inline-block; padding: 4px 14px; border-radius: 999px; border: 1px solid var(--border-ornate); background: rgba(232,196,124,0.12); color: var(--gold); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 8px; }
+    .scene-title { font-size: clamp(1.6rem, 4.2vw, 2.85rem); line-height: 1.15; background: linear-gradient(135deg, #fff 15%, var(--gold) 85%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 6px; }
+    .scene-sub { color: var(--text-muted); font-size: 14px; line-height: 1.6; }
 
-    .couple-badge-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-    .couple-pill {
-      display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px;
-      background: rgba(255,255,255,0.06); border: 1px solid var(--gold); font-size: 12px;
-    }
+    .btn-luxury { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 22px; border-radius: 999px; background: linear-gradient(135deg, var(--gold), var(--gold-deep)); color: #140f08; font-weight: 800; font-size: 13.5px; border: none; cursor: pointer; box-shadow: 0 8px 24px var(--glow-soft); }
+    .btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px; padding: 8px 16px; border-radius: 999px; background: rgba(255,255,255,0.07); border: 1px solid var(--border-ornate); color: var(--text-main); font-weight: 600; font-size: 13px; cursor: pointer; }
+    .btn-ghost:hover { border-color: var(--gold); }
 
-    .cinema-frame {
-      position: relative; width: 100%; max-width: 720px; aspect-ratio: 16 / 10;
-      border-radius: 22px; overflow: hidden; margin: 0 auto; border: 1.5px solid var(--gold);
-      background: #100b1a;
-    }
-    .cinema-frame-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .cinema-bokeh {
-      position: absolute; inset: 0; pointer-events: none;
-      background: linear-gradient(180deg, rgba(6,5,11,0.12) 0%, rgba(6,5,11,0.78) 100%);
-    }
-    .cinema-caption { position: absolute; bottom: 0; left: 0; right: 0; z-index: 5; padding: 18px 20px; }
-    .cinema-caption-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: #fff; }
-    .cinema-caption-sub { font-size: 12.5px; color: rgba(255,255,255,0.85); margin-top: 3px; }
+    .cinema-frame { position: relative; width: 100%; max-width: 720px; aspect-ratio: 16 / 10; border-radius: 22px; overflow: hidden; border: 1.5px solid var(--gold); background: #100b1a; box-shadow: 0 22px 58px rgba(0,0,0,0.68); }
+    .cinema-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+    .cinema-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 42%, rgba(6,5,12,0.88) 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 18px 22px; }
 
-    .parchment-letter {
-      background: linear-gradient(180deg, #fcf6e8 0%, #f3e6cc 100%);
-      color: #2b2118; border-radius: 18px; padding: clamp(22px, 4.5vw, 40px);
-      border: 3px double #b68d40; line-height: 1.82; font-size: 18px; max-width: 740px; width: 100%;
-    }
-    .vip-pass {
-      width: 100%; max-width: 580px; border-radius: 22px; padding: 24px;
-      background: linear-gradient(135deg, #12101a 0%, #09080e 55%, #1d1626 100%);
-      border: 2px solid var(--gold);
-    }
+    .welcome-grid { display: grid; grid-template-columns: 1fr; gap: 22px; align-items: center; }
+    @media (min-width: 900px) { .welcome-grid { grid-template-columns: 1.15fr 0.85fr; } }
 
-    #toast-bar {
-      position: fixed; top: 108px; left: 50%; transform: translateX(-50%); z-index: 110;
-      padding: 9px 18px; border-radius: 999px; background: var(--bg-surface-strong);
-      border: 1.5px solid var(--gold); color: var(--gold); font-weight: 700; font-size: 12.5px;
-      opacity: 0; pointer-events: none; transition: opacity 0.3s;
-    }
-    #toast-bar.show { opacity: 1; }
+    @keyframes floatAura { 0%, 100% { transform: translateY(0px) scale(1); } 50% { transform: translateY(-8px) scale(1.02); } }
+    @keyframes pulseBorder { 0%, 100% { box-shadow: 0 0 24px rgba(232,196,124,0.35); } 50% { box-shadow: 0 0 46px rgba(255,92,151,0.5); } }
+    @keyframes marqueeScroll { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
+    .motion-hero-card { position: relative; overflow: hidden; animation: pulseBorder 3.4s ease-in-out infinite; }
+    .motion-title { animation: floatAura 3.8s ease-in-out infinite; }
+    .dua-stream-wrap { width: 100%; overflow: hidden; border-radius: 999px; border: 1px solid var(--border-ornate); background: rgba(255,255,255,0.04); padding: 8px 0; }
+    .dua-stream-track { display: flex; gap: 14px; width: max-content; animation: marqueeScroll 22s linear infinite; }
+    .dua-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; background: linear-gradient(135deg, rgba(232,196,124,0.18), rgba(255,92,151,0.18)); border: 1px solid var(--gold); color: #fff7e6; }
+
+    .boarding-pass { width: min(640px, 100%); display: flex; border-radius: 22px; overflow: hidden; border: 1.5px solid var(--gold); background: linear-gradient(135deg, #171321, #0b0912); }
+    .ticket-main { flex: 1 1 70%; padding: 22px; }
+    .ticket-stub { flex: 0 0 30%; padding: 18px 12px; border-left: 2px dashed var(--gold); display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; transition: transform 0.7s ease, opacity 0.7s ease; }
+    .ticket-stub.torn { transform: translate(90px, 45px) rotate(22deg); opacity: 0; }
+
+    .bio-ring-btn { position: relative; width: 170px; height: 170px; border-radius: 50%; margin: 0 auto; display: flex; align-items: center; justify-content: center; flex-direction: column; background: radial-gradient(circle, rgba(232,196,124,0.2), rgba(10,8,16,0.92) 72%); border: 2px solid var(--gold); cursor: pointer; touch-action: none; }
+    .bio-svg { position: absolute; inset: -6px; width: calc(100% + 12px); height: calc(100% + 12px); transform: rotate(-90deg); pointer-events: none; }
+
+    .slot-reels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 300px; margin: 12px auto; }
+    .slot-reel { height: 66px; border-radius: 14px; background: #0c0916; border: 1.5px solid var(--gold); display: flex; align-items: center; justify-content: center; font-size: 28px; }
+
+    .chess-board { display: grid; grid-template-columns: repeat(4, 1fr); width: min(300px, 84vw); aspect-ratio: 1; margin: 0 auto; border: 3px solid var(--gold); border-radius: 14px; overflow: hidden; }
+    .chess-sq { display: flex; align-items: center; justify-content: center; font-size: clamp(28px, 7vw, 40px); cursor: pointer; position: relative; }
+    .chess-light { background: #2d2538; }
+    .chess-dark { background: #14101d; }
+    .chess-sq.selected { box-shadow: inset 0 0 0 3px var(--gold); background: rgba(232,196,124,0.28); }
+    .chess-sq.hint-target::after { content: ''; position: absolute; width: 16px; height: 16px; border-radius: 50%; background: var(--gold); }
+
+    .aura-frame { position: relative; width: 100%; max-width: 420px; aspect-ratio: 4/5; border-radius: 20px; overflow: hidden; border: 2px solid var(--gold); margin: 0 auto; }
+    .aura-pin { position: absolute; width: 34px; height: 34px; border-radius: 50%; background: var(--gold); color: #140f08; font-weight: 800; font-size: 12px; border: 2px solid #fff; cursor: pointer; transform: translate(-50%,-50%); }
+    .aura-pin.unlocked { background: #10b981; color: #fff; }
+
+    .scratch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; width: 100%; }
+    .scratch-card { position: relative; min-height: 132px; border-radius: 16px; overflow: hidden; border: 1px solid var(--gold); background: #141022; padding: 14px; display: flex; align-items: center; justify-content: center; text-align: center; }
+    .scratch-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; z-index: 3; transition: opacity 0.45s; }
+
+    .vinyl-disc { width: 136px; height: 136px; border-radius: 50%; margin: 0 auto; background: repeating-radial-gradient(circle, #14121b 0px, #14121b 4px, #242030 5px, #14121b 6px); border: 3px solid var(--gold); display: flex; align-items: center; justify-content: center; animation: spinVinyl 6s linear infinite; animation-play-state: paused; }
+    .vinyl-disc.spinning { animation-play-state: running; }
+    @keyframes spinVinyl { to { transform: rotate(360deg); } }
+
+    .lyric-stage { position: relative; width: 100%; min-height: 320px; border-radius: 24px; overflow: hidden; border: 1.5px solid var(--border-ornate); background: radial-gradient(circle at 50% 30%, rgba(255,92,151,0.2), rgba(14,10,28,0.95)); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 22px; text-align: center; }
+    .bubble-item { position: absolute; bottom: -50px; padding: 8px 14px; border-radius: 999px; background: rgba(255,92,151,0.28); border: 1px solid rgba(255,255,255,0.55); color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; animation: bubbleRise linear forwards; z-index: 6; }
+    @keyframes bubbleRise { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-380px); opacity: 0; } }
+
+    .parchment-letter { background: linear-gradient(180deg, #fcf6e8, #f3e6cc); color: #2b2118; border-radius: 18px; padding: clamp(22px, 4.5vw, 38px); border: 3px double #b68d40; line-height: 1.8; font-size: clamp(16px, 2vw, 19px); max-width: 740px; width: 100%; }
+    .wax-seal-btn { width: 82px; height: 82px; border-radius: 50%; border: none; cursor: pointer; background: radial-gradient(circle at 32% 32%, #e12650, #8c0d29 70%); color: #fce8b2; font-family: 'Cinzel Decorative', serif; font-size: 30px; font-weight: 900; }
+    .vip-pass { width: 100%; max-width: 580px; border-radius: 22px; padding: 24px; background: linear-gradient(135deg, #12101a, #09080e 55%, #1d1626); border: 2px solid var(--gold); }
+
+    .modal-backdrop { position: fixed; inset: 0; z-index: 90; background: rgba(4, 3, 8, 0.84); backdrop-filter: blur(12px); display: none; align-items: center; justify-content: center; padding: 14px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { width: min(740px, 100%); max-height: 86vh; overflow-y: auto; background: var(--bg-surface-strong); border: 1.5px solid var(--gold); border-radius: 24px; padding: 22px; }
+    .stamp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; margin-top: 12px; }
+    .stamp-slot { aspect-ratio: 1; border-radius: 50%; border: 2px dashed var(--border-ornate); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; color: var(--text-muted); }
+    .stamp-slot.stamped { border: 2px solid var(--gold); background: rgba(232,196,124,0.18); color: var(--gold); }
+
+    #big-guide-popup { position: fixed; inset: 0; z-index: 120; background: rgba(5, 4, 12, 0.78); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 18px; }
+    #big-guide-popup.open { display: flex; }
+    .big-guide-card { width: min(520px, 94vw); background: radial-gradient(circle at 50% 0%, rgba(255,92,151,0.22), rgba(18,14,28,0.97) 60%); border: 2.5px solid var(--gold); border-radius: 28px; padding: 28px 24px; text-align: center; }
+
+    #toast-bar { position: fixed; top: 104px; left: 50%; transform: translateX(-50%) translateY(-14px); z-index: 130; padding: 9px 18px; border-radius: 999px; background: var(--bg-surface-strong); border: 1.5px solid var(--gold); color: var(--gold); font-weight: 700; font-size: 12.5px; opacity: 0; pointer-events: none; transition: all 0.3s; }
+    #toast-bar.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
-  <!-- Direct MP3 + fallback to local song.mp3 if you upload one in the folder -->
   <audio id="bg-song" src="https://files.catbox.moe/44i62m.mp3" loop preload="auto" playsinline></audio>
   <div id="living-sky"></div>
   <canvas id="weather-canvas"></canvas>
-  <div id="toast-bar">✨ Ready</div>
+  <div id="toast-bar">✨ Unlocked</div>
 
   <header id="top-hud">
     <div class="hud-group">
       <div id="chapter-pill" class="hud-pill font-mono">WELCOME · 2027</div>
+      <button class="hud-pill" onclick="toggleAudio()">🔊 <span id="audio-state">Music</span></button>
     </div>
     <div class="hud-group">
+      <button class="hud-pill" onclick="openModal('passport-modal')">🛂 <span id="stamp-count">0</span>/10</button>
       <button class="hud-pill" onclick="toggleMusicDock()">🎧 Mr. Vazani 💖</button>
-      <button class="hud-pill hud-icon" title="Switch Theme" onclick="cycleTheme()">🎨</button>
+      <button class="hud-pill" onclick="cycleTheme()">🎨 Theme</button>
+      <button class="hud-pill" onclick="openModal('gallery-modal')">🖼️ All 9 Scenes</button>
+      <button class="hud-pill" onclick="openModal('wishes-modal')">💌 2027 Notes</button>
     </div>
   </header>
 
-  <div id="hint-pill">💖 Oye mere pyare Bubu! Tap “Chalo Shuru Karein, Meri Jaan ✨” to start!</div>
+  <div id="hint-pill">💖 Oye mere pyare Bubu! Apna 2027 gift start karo!</div>
 
   <aside id="music-dock" class="hidden-dock">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
       <strong style="color:var(--gold);font-size:13.5px;">🎧 Mr. Vazani 💖</strong>
       <button class="btn-ghost" style="min-height:28px;padding:2px 10px;font-size:11px;" onclick="toggleMusicDock()">Close ✕</button>
     </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+      <button class="btn-ghost" style="min-height:30px;padding:4px 10px;font-size:11px;" onclick="selectAudioSource('catbox')">🎶 Door Akhiyon Se (MP3)</button>
+      <button class="btn-ghost" style="min-height:30px;padding:4px 10px;font-size:11px;" onclick="selectAudioSource('local')">📁 Local song.mp3</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:11.5px;">
+      <span>Volume</span>
+      <input id="volume-slider" type="range" min="0" max="1" step="0.05" value="0.85" oninput="setAudioVolume(this.value)" style="flex:1;accent-color:var(--gold);" />
+      <span id="volume-pct" class="font-mono">85%</span>
+    </div>
     <iframe style="border-radius:12px;width:100%;height:170px;border:none;margin-bottom:10px;"
       src="https://www.youtube.com/embed/zgwFIVjQINQ?rel=0&modestbranding=1&loop=1&playlist=zgwFIVjQINQ"
-      title="Door Akhiyon Se" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-    <button class="btn-ghost" style="width:100%;" onclick="toggleAudio()">▶️ Play / Pause Door Akhiyon Se</button>
+      title="Door Akhiyon Se" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    <iframe style="border-radius:12px;width:100%;height:152px;border:none;"
+      src="https://open.spotify.com/embed/playlist/7bAfuK7FpRfoi8UzlDH7MX?utm_source=generator&theme=0"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
   </aside>
 
-  <main id="stage-container">
+  <main id="main-stage">
     <div id="quest-bar"></div>
 
     <!-- WELCOME -->
     <section id="scene-welcome" class="scene active">
-      <div class="glass-card" style="padding:32px 24px;text-align:center;border:2px solid var(--gold);">
-        <span class="scene-badge font-mono">🎆 12:00 AM · SIRF MERE BUBU KE LIYE 🎆</span>
-        <h1 class="scene-title font-display">HAPPY NEW YEAR 2027<br/>MERE PYARE BUBU!! 💖✨</h1>
-        <p class="font-serif" style="font-style:italic;font-size:1.3rem;color:var(--gold);margin:10px 0;">
-          “Oye mere shundru, mere jigar ka tukda, mere kaju katli, mere barfi… aa gaya naya saal!!”
-        </p>
-        <p class="scene-sub" style="max-width:680px;margin:0 auto 14px;">
-          Suno meri jaan, maine yeh poori duniya sirf tumhare liye banayi hai—2027 mein mere <strong>shona mona jadu tona</strong> ko duniya ki saari jeet, sukoon, mast neend aur bina tension wali khushiyan milein.
-        </p>
-        <div class="couple-badge-row" style="margin-bottom:18px;">
-          <span class="couple-pill">👑 <strong>Tumhari Divya</strong> · Rapunzel Vibes</span>
-          <span class="couple-pill">🕶️ <strong>Mere Shundru (Bubu)</strong> · Flynn Rider Charm</span>
+      <div class="glass-card motion-hero-card welcome-grid">
+        <div style="display:flex;flex-direction:column;gap:14px;position:relative;z-index:2;">
+          <span class="scene-badge font-mono">🎆 2027 DUA &amp; BLESSING SURGE · BUBU EDITION</span>
+          <h1 class="scene-title font-display motion-title">HAPPY NEW YEAR 2027<br/>MERE PYARE BUBU 💖✨</h1>
+          <p class="font-serif" style="font-style:italic;font-size:18.5px;color:var(--gold);">“Har dua mein tumhara naam, har saans mein sukoon—2027 sirf tumhare chamakne ka saal hai!!”</p>
+          <div class="dua-stream-wrap">
+            <div class="dua-stream-track">
+              <span class="dua-chip">🤲 Barkat &amp; Rizq</span>
+              <span class="dua-chip">🛡️ Har Nazar Se Mehfooz</span>
+              <span class="dua-chip">🌙 Gehri Sukoon Ki Neend</span>
+              <span class="dua-chip">👑 Unstoppable Jeet</span>
+              <span class="dua-chip">⚡ Zero Stress, Full Power</span>
+              <span class="dua-chip">🤲 Barkat &amp; Rizq</span>
+              <span class="dua-chip">🛡️ Har Nazar Se Mehfooz</span>
+              <span class="dua-chip">🌙 Gehri Sukoon Ki Neend</span>
+              <span class="dua-chip">👑 Unstoppable Jeet</span>
+              <span class="dua-chip">⚡ Zero Stress, Full Power</span>
+            </div>
+          </div>
+          <div id="dua-burst-banner" style="padding:12px 16px;border-radius:16px;background:rgba(255,92,151,0.14);border:1px solid var(--gold);font-size:13.5px;font-weight:600;">
+            🤲 Dua #1: “Rab kare 2027 mein tumhari har khamosh mehnat ka sabse bada inaam mile!”
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px;">
+            <button class="btn-luxury" onclick="startExperience()">Chalo Shuru Karein, Meri Jaan ✨</button>
+            <button class="btn-luxury" onclick="triggerDuaBurst()">🤲 Dua &amp; Blessings Burst!</button>
+            <button class="btn-ghost" onclick="WelcomeFW.megaBlast()">🎆 Mega Fireworks</button>
+          </div>
         </div>
-        <button class="btn-luxury" style="font-size:16px;padding:14px 32px;" onclick="startExperience()">Chalo Shuru Karein, Meri Jaan ✨</button>
+        <div id="hero-tilt-frame" class="cinema-frame" style="transition:transform 0.18s ease-out;">
+          <img src="lantern-boat.jpg" onerror="this.src='121599.jpg'" alt="Lantern Boat" />
+          <div class="cinema-overlay">
+            <span class="font-mono" style="font-size:11px;color:var(--gold);">LANTERN-BOAT.JPG · LIVE MOTION</span>
+            <strong style="font-size:16px;">Floating Duayein Over Midnight Water</strong>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- STOP 1: BOAT -->
+    <!-- PROLOGUE A -->
+    <section id="scene-prologue-a" class="scene">
+      <div class="scene-header">
+        <span class="scene-badge font-mono">PROLOGUE · GOLDEN TICKET</span>
+        <h2 class="scene-title font-display">Your Golden Ticket to 2027</h2>
+      </div>
+      <div class="boarding-pass">
+        <div class="ticket-main">
+          <div class="font-mono" style="font-size:11px;color:var(--gold);">FLIGHT 2027-LOVE · FIRST CLASS</div>
+          <h3 class="font-display" style="font-size:24px;margin:8px 0;">DIVYA &amp; DHAWAL’S ISLAND</h3>
+          <p class="scene-sub">Passenger: Mere Pyare Bubu · Departure: 31 Dec 2026</p>
+        </div>
+        <div id="ticket-stub" class="ticket-stub" onclick="tearTicket()" style="cursor:pointer;">
+          <span class="font-mono" style="font-size:10px;color:var(--gold);">ADMIT ONE</span>
+          <button class="btn-luxury" onclick="event.stopPropagation();tearTicket()">✂️ Tear Ticket</button>
+          <span class="font-mono" style="font-size:9px;">TAP TO ENTER</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROLOGUE B -->
+    <section id="scene-prologue-b" class="scene">
+      <div class="scene-header">
+        <span class="scene-badge font-mono">PROLOGUE · ENERGY SYNC</span>
+        <h2 class="scene-title font-display">Hold 2 Seconds to Sync</h2>
+      </div>
+      <div class="glass-card" style="text-align:center;max-width:440px;">
+        <button id="bio-ring" class="bio-ring-btn">
+          <svg class="bio-svg" viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="92" fill="none" stroke="rgba(232,196,124,0.22)" stroke-width="5" />
+            <circle id="bio-progress" cx="100" cy="100" r="92" fill="none" stroke="var(--gold)" stroke-width="6" stroke-dasharray="578" stroke-dashoffset="578" />
+          </svg>
+          <span style="font-size:34px;">💛</span>
+          <span id="bio-label" class="font-mono" style="font-size:11px;color:var(--gold);">HOLD 2S</span>
+        </button>
+        <div id="bio-verified" style="display:none;margin-top:16px;">
+          <p style="color:var(--gold);font-weight:700;margin-bottom:10px;">✨ 100% Pure Bubu Energy Verified!</p>
+          <button class="btn-luxury" onclick="goToScene('stop-1')">Chalo Boat Ride Par →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STOP 1 -->
     <section id="scene-stop-1" class="scene">
       <div class="scene-header">
-        <span class="scene-badge font-mono">STOP 01 · LANTERN BOAT</span>
+        <span class="scene-badge font-mono">STOP 01 · STAMP #1</span>
         <h2 class="scene-title font-display">Sunset Yacht &amp; Pearl Quest</h2>
-        <p class="scene-sub">Keyboard ke <strong>⬅️ / ➡️</strong> ya buttons se boat chalao aur <strong>5 pearls</strong> pakdo ✨</p>
+      </div>
+      <div class="cinema-frame">
+        <img src="lantern-close.jpg" onerror="this.src='121598.jpg'" alt="Lantern Close" />
+        <div class="cinema-overlay"><strong style="font-size:15px;">Lantern-Close.jpg · Warm Evening Glow</strong></div>
       </div>
       <div class="glass-card" style="text-align:center;">
-        <div class="font-mono" style="color:var(--gold);margin-bottom:10px;">PEARLS: <span id="pearl-score">0</span> / 5</div>
-        <canvas id="yacht-canvas" style="width:100%;height:340px;border-radius:16px;border:2px solid var(--gold);display:block;"></canvas>
+        <div class="font-mono" style="color:var(--gold);margin-bottom:8px;">PEARLS: <span id="pearl-score">0</span> / 5</div>
+        <canvas id="yacht-canvas" style="width:100%;height:300px;border-radius:16px;border:2px solid var(--gold);display:block;"></canvas>
         <div style="display:flex;justify-content:center;gap:12px;margin-top:14px;flex-wrap:wrap;">
-          <button class="btn-ghost" onpointerdown="Yacht.steer(-1)" onpointerup="Yacht.steer(0)">⬅️ Left</button>
-          <button class="btn-ghost" onpointerdown="Yacht.steer(1)" onpointerup="Yacht.steer(0)">Right ➡️</button>
+          <button class="btn-ghost" onpointerdown="YachtGame.steer(-1)" onpointerup="YachtGame.steer(0)">⬅️ Left</button>
+          <button class="btn-ghost" onpointerdown="YachtGame.steer(1)" onpointerup="YachtGame.steer(0)">Right ➡️</button>
           <button class="btn-luxury" onclick="goToScene('stop-2')">Next: Floral Arch →</button>
         </div>
       </div>
     </section>
 
-    <!-- STOP 2: PHOTO 1 (snooker.jpeg) -->
+    <!-- STOP 2 -->
     <section id="scene-stop-2" class="scene">
       <div class="scene-header">
-        <span class="scene-badge font-mono">STOP 02 · AURA DECODER</span>
-        <h2 class="scene-title font-display">Mere Shundru’s Focus</h2>
+        <span class="scene-badge font-mono">STOP 02 · STAMP #2</span>
+        <h2 class="scene-title font-display">Cheek-Kiss Keepsake</h2>
       </div>
       <div class="cinema-frame">
-        <img class="cinema-frame-img" src="snooker.jpeg" alt="Dhawal Snooker Portrait" onerror="this.style.display='none'" />
-        <div class="cinema-bokeh"></div>
-        <div class="cinema-caption">
-          <div class="cinema-caption-title">Sharp Mind · Unmatched Aura</div>
-          <div class="cinema-caption-sub">“Mere jigar ka tukda, focus ho toh aisa!”</div>
-        </div>
+        <img src="cheek-kiss.jpg" onerror="this.src='121592.jpg'" alt="Cheek Kiss" />
+        <div class="cinema-overlay"><strong style="font-size:15px;">Cheek-Kiss.jpg · Always Your Safe Corner 💖</strong></div>
       </div>
-      <button class="btn-luxury" onclick="goToScene('stop-3')">Next: Coastal Drive →</button>
+      <button class="btn-luxury" onclick="goToScene('stop-3')">Next: Drive-In &amp; Slot →</button>
     </section>
 
-    <!-- STOP 3: PHOTO 2 (white.jpeg) -->
+    <!-- STOP 3 -->
     <section id="scene-stop-3" class="scene">
       <div class="scene-header">
-        <span class="scene-badge font-mono">STOP 03 · FLYNN RIDER CHARM</span>
-        <h2 class="scene-title font-display">Coastal Road Drive-In</h2>
+        <span class="scene-badge font-mono">STOP 03 · STAMP #3</span>
+        <h2 class="scene-title font-display">Coastal Drive-In &amp; Slot</h2>
       </div>
       <div class="cinema-frame">
-        <img class="cinema-frame-img" src="white.jpeg" alt="Dhawal Car Portrait" onerror="this.style.display='none'" />
-        <div class="cinema-bokeh"></div>
-        <div class="cinema-caption">
-          <div class="cinema-caption-title">Main Character Energy</div>
-          <div class="cinema-caption-sub">“Mere kaju katli, 2027 mein saari roads tumhari!”</div>
-        </div>
+        <img src="hug-warmth.jpg" onerror="this.src='121593.jpg'" alt="Hug Warmth" />
+        <div class="cinema-overlay"><strong style="font-size:15px;">Hug-Warmth.jpg · Zero Drama, Pure Care</strong></div>
       </div>
-      <button class="btn-luxury" onclick="goToScene('stop-4')">Next: Portrait →</button>
+      <div class="glass-card" style="text-align:center;max-width:520px;">
+        <div class="slot-reels">
+          <div id="reel-0" class="slot-reel">👑</div>
+          <div id="reel-1" class="slot-reel">✨</div>
+          <div id="reel-2" class="slot-reel">🔥</div>
+        </div>
+        <div id="slot-output" style="padding:12px;border-radius:14px;background:rgba(255,255,255,0.06);margin-bottom:12px;">Pull for 2027 boost, Bubu ⚡</div>
+        <button class="btn-luxury" onclick="spinSlot()">Spin Slot 🎰</button>
+      </div>
     </section>
 
-    <!-- STOP 4: PORTRAIT (potrait.jpeg) -->
+    <!-- STOP 4 -->
     <section id="scene-stop-4" class="scene">
       <div class="scene-header">
-        <span class="scene-badge font-mono">STOP 04 · KEEPSAKE</span>
-        <h2 class="scene-title font-display">My Favorite Frame</h2>
+        <span class="scene-badge font-mono">STOP 04 · STAMP #4</span>
+        <h2 class="scene-title font-display">Chess, Snooker &amp; Aura</h2>
       </div>
-      <div class="cinema-frame">
-        <img class="cinema-frame-img" src="potrait.jpeg" alt="Dhawal Portrait" onerror="this.style.display='none'" />
-        <div class="cinema-bokeh"></div>
-        <div class="cinema-caption">
-          <div class="cinema-caption-title">1 of 1 — Built Different</div>
-          <div class="cinema-caption-sub">“Mere barfi, hamesha aise hi chamakte raho.”</div>
+      <div class="glass-card" style="text-align:center;">
+        <h3 class="font-display" style="color:var(--gold);margin-bottom:10px;">♟️ 1-Move Checkmate (Queen c4)</h3>
+        <div id="chess-board" class="chess-board"></div>
+        <p id="chess-msg" style="margin-top:10px;font-size:14px;">Tap Queen (♕) then top-right square to checkmate.</p>
+      </div>
+      <div class="glass-card" style="text-align:center;">
+        <h3 class="font-display" style="color:var(--gold);margin-bottom:10px;">🎱 Mini Snooker Shot</h3>
+        <canvas id="snooker-canvas" style="width:100%;max-width:580px;height:220px;border-radius:14px;border:3px solid #6b4423;display:block;margin:0 auto;"></canvas>
+        <p id="snooker-msg" class="scene-sub" style="margin-top:8px;">Tap the table to shoot the cue ball into the pocket.</p>
+        <button class="btn-ghost" style="margin-top:8px;" onclick="SnookerGame.reset()">Reset Shot ↻</button>
+      </div>
+      <div class="glass-card" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;align-items:center;">
+        <div class="aura-frame">
+          <img src="snooker.jpeg" onerror="this.src='121413.jpg'" style="width:100%;height:100%;object-fit:cover;" alt="Snooker" />
+          <button class="aura-pin" style="top:30%;left:52%;" onclick="unlockAura(0,this)">1</button>
+          <button class="aura-pin" style="top:54%;left:45%;" onclick="unlockAura(1,this)">2</button>
+          <button class="aura-pin" style="top:72%;left:32%;" onclick="unlockAura(2,this)">3</button>
+        </div>
+        <div>
+          <h3 id="aura-title" class="font-display" style="color:var(--gold);">Tap Aura Pins</h3>
+          <p id="aura-desc" class="scene-sub" style="margin-top:6px;">Discover your 3 signature strengths.</p>
         </div>
       </div>
-      <button class="btn-luxury" onclick="goToScene('finale')">Next: Royal Letter &amp; Finale →</button>
+      <div class="glass-card"><div id="scratch-grid" class="scratch-grid"></div></div>
+    </section>
+
+    <!-- STOP 5 -->
+    <section id="scene-stop-5" class="scene">
+      <div class="scene-header">
+        <span class="scene-badge font-mono">STOP 05 · STAMP #5</span>
+        <h2 class="scene-title font-display">Bonfire &amp; Vinyl Lounge</h2>
+      </div>
+      <div class="cinema-frame">
+        <img src="bonfire-glow.jpg" onerror="this.src='121600.jpg'" alt="Bonfire" />
+        <div class="cinema-overlay"><strong style="font-size:15px;">Bonfire-Glow.jpg · Cozy Sparks</strong></div>
+      </div>
+      <div class="glass-card" style="text-align:center;">
+        <div id="vinyl-disc" class="vinyl-disc"><div style="width:44px;height:44px;border-radius:50%;background:var(--gold);color:#140f08;font-size:9px;font-weight:900;display:flex;align-items:center;justify-content:center;">VAZANI</div></div>
+        <div id="vinyl-note" class="font-note" style="font-size:22px;margin:14px 0;">Tap a vinyl sleeve below 💖</div>
+        <div id="vinyl-rack" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;"></div>
+      </div>
+    </section>
+
+    <!-- STOP 6 -->
+    <section id="scene-stop-6" class="scene">
+      <div class="scene-header">
+        <span class="scene-badge font-mono">STOP 06 · STAMP #6</span>
+        <h2 class="scene-title font-display">“Door Akhiyon Se” Stage</h2>
+      </div>
+      <div class="cinema-frame">
+        <img src="fireflies-table.jpg" onerror="this.src='121601.jpg'" alt="Fireflies Table" />
+        <div class="cinema-overlay"><strong style="font-size:15px;">Fireflies-Table.jpg · Private Concert</strong></div>
+      </div>
+      <div id="lyric-stage" class="lyric-stage">
+        <div id="lyric-display" class="font-serif" style="font-size:clamp(1.4rem,4vw,2.2rem);font-style:italic;z-index:4;">Ready for your private concert, Bubu? 🎶</div>
+      </div>
+      <div class="glass-card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+        <div style="flex:1 1 200px;">
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;"><span>Love Meter</span><strong id="hormone-pct" style="color:var(--gold);">0%</strong></div>
+          <div style="height:10px;border-radius:999px;background:rgba(255,255,255,0.1);overflow:hidden;"><div id="hormone-bar" style="height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--rose));"></div></div>
+        </div>
+        <button class="btn-luxury" onclick="LyricStage.start()">Start Lyric Stage 🎶</button>
+      </div>
+    </section>
+
+    <!-- STOP 7 -->
+    <section id="scene-stop-7" class="scene">
+      <div class="scene-header">
+        <span class="scene-badge font-mono">STOP 07 · STAMP #7</span>
+        <h2 class="scene-title font-display">3D Secret Heart Galaxy</h2>
+      </div>
+      <div class="cinema-frame">
+        <img src="starlight-sparks.jpg" onerror="this.src='121597.jpg'" alt="Starlight Sparks" />
+        <div class="cinema-overlay"><strong style="font-size:15px;">Starlight-Sparks.jpg · 2027 Constellation</strong></div>
+      </div>
+      <div class="glass-card" style="text-align:center;">
+        <canvas id="galaxy-canvas" style="width:100%;height:300px;border-radius:16px;display:block;"></canvas>
+        <div id="galaxy-card" style="margin-top:10px;font-size:14px;">Tap the sky to unlock 2027 secrets ✨</div>
+      </div>
+    </section>
+
+    <!-- STOP 8 -->
+    <section id="scene-stop-8" class="scene">
+      <div class="scene-header">
+        <span class="scene-badge font-mono">STOP 08 · STAMP #8</span>
+        <h2 class="scene-title font-display">52-Language Portrait</h2>
+      </div>
+      <div class="glass-card" style="text-align:center;max-width:480px;">
+        <img src="potrait.jpeg" onerror="this.src='121584.jpg'" style="width:100%;border-radius:16px;border:2px solid var(--gold);" alt="Portrait" />
+        <p class="scene-sub" style="margin-top:10px;">“I love you” in 52 languages—all for your 2027 glow.</p>
+      </div>
+    </section>
+
+    <!-- STOP 9 -->
+    <section id="scene-stop-9" class="scene">
+      <div class="scene-header">
+        <span class="scene-badge font-mono">STOP 09 · STAMP #9</span>
+        <h2 class="scene-title font-display">Wishing Tree &amp; Bonus Memory</h2>
+      </div>
+      <div class="cinema-frame">
+        <img src="lip-prints.jpg" onerror="this.src='121588.jpg'" alt="Lip Prints" />
+        <div class="cinema-overlay"><strong style="font-size:15px;">Lip-Prints.jpg · Cute Flynn Rider Moment</strong></div>
+      </div>
+      <div class="glass-card" style="text-align:center;">
+        <div id="ribbon-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px;"></div>
+        <div id="prayer-display" style="padding:12px;border-radius:14px;background:rgba(232,196,124,0.12);">Tap a golden ribbon for your 2027 prayer.</div>
+      </div>
+    </section>
+
+    <!-- STOP 10 -->
+    <section id="scene-stop-10" class="scene">
+      <div class="scene-header">
+        <span class="scene-badge font-mono">STOP 10 · STAMP #10</span>
+        <h2 class="scene-title font-display">Royal Wax-Sealed Letter</h2>
+      </div>
+      <div id="wax-stage" class="glass-card" style="text-align:center;max-width:440px;">
+        <button class="wax-seal-btn" onclick="crackSeal()">D</button>
+        <p class="scene-sub" style="margin-top:12px;">Tap the crimson wax seal to open Divya’s letter.</p>
+      </div>
+      <article id="royal-letter" class="parchment-letter font-letter" style="display:none;">
+        <p><strong>Dear Bubu,</strong></p>
+        <p style="margin-top:10px;">2026 khatam hone wala hai aur 2027 bas aa gaya. Na koi pressure, na koi drama—bas dil se yahi dua ki aapko sukoon, mast neend, aur har badi jeet mile.</p>
+        <p style="margin-top:12px;"><em>Always rooting for you,</em><br/><strong>Divya 💖</strong></p>
+      </article>
     </section>
 
     <!-- FINALE -->
     <section id="scene-finale" class="scene">
       <div class="scene-header">
         <span class="scene-badge font-mono">12:00 AM · GRAND FINALE</span>
-        <h2 class="scene-title font-display">Happy New Year 2027, Bubu ✨</h2>
+        <h2 class="scene-title font-display">Midnight 2027 Fireworks</h2>
       </div>
-      <article class="parchment-letter font-letter">
-        <p><strong>Mere Pyare Bubu,</strong></p>
-        <p style="margin-top:10px;">2027 aa gaya hai aur dil se bas yahi dua hai ki mere shundru ko har din sukoon, respect, acchi sehat aur badi kamyabi mile. Bina kisi drama ya pressure ke—main hamesha tumhare saath hoon.</p>
-        <p style="margin-top:12px;"><em>Always yours,</em><br/><strong>Divya 💖</strong></p>
-      </article>
+      <div class="cinema-frame">
+        <img src="midnight-close.jpg" onerror="this.src='121595.jpg'" alt="Midnight Close" />
+        <div class="cinema-overlay"><strong style="font-size:15px;">Midnight-Close.jpg · Happy New Year 2027 ✨</strong></div>
+      </div>
       <div class="vip-pass">
-        <div class="font-mono" style="color:var(--gold);font-size:12px;">BUBU’S 2027 ALL-ACCESS PEACE PASS</div>
-        <ul style="list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:6px;font-size:14px;">
-          <li>✓ Zero-Stress Evenings &amp; Pure Sukoon</li>
-          <li>✓ Loudest Cheerleader for Every Win</li>
-          <li>✓ Unlimited Chess Rematches ♟️</li>
+        <div class="font-mono" style="font-size:11px;color:var(--gold);">BUBU’S 2027 ALL-ACCESS PEACE PASS</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:12px;font-size:14px;">
+          <li>✓ 1 Zero-Stress Evening (Phones Down, Pure Sukoon)</li>
+          <li>✓ Unlimited Quiet Support &amp; Zero-Judgment Listening</li>
+          <li>✓ Instant Mood Boost for Every Win</li>
+          <li>✓ Always Your Safe Corner — No Drama, No Conditions</li>
         </ul>
       </div>
     </section>
   </main>
 
+  <div id="big-guide-popup" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="big-guide-card">
+      <div id="bg-emoji" style="font-size:48px;margin-bottom:8px;">💖</div>
+      <h3 id="bg-title" class="font-display" style="color:var(--gold);margin-bottom:8px;">Bubu’s Turn!</h3>
+      <p id="bg-text" class="scene-sub" style="margin-bottom:18px;"></p>
+      <button class="btn-luxury" onclick="document.getElementById('big-guide-popup').classList.remove('open')">Samajh Gaya ✨</button>
+    </div>
+  </div>
+
+  <div id="passport-modal" class="modal-backdrop" onclick="if(event.target===this)closeModal('passport-modal')">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 class="font-display" style="color:var(--gold);">🛂 Island Passport</h3>
+        <button class="btn-ghost" onclick="closeModal('passport-modal')">✕</button>
+      </div>
+      <div id="passport-grid" class="stamp-grid"></div>
+    </div>
+  </div>
+
+  <div id="gallery-modal" class="modal-backdrop" onclick="if(event.target===this)closeModal('gallery-modal')">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 class="font-display" style="color:var(--gold);">🖼️ All 9 Rapunzel &amp; Flynn Files</h3>
+        <button class="btn-ghost" onclick="closeModal('gallery-modal')">✕</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;font-size:12px;">
+        <div class="glass-card" style="padding:10px;cursor:pointer;" onclick="closeModal('gallery-modal');goToScene('welcome')"><strong>lantern-boat.jpg</strong><br/>Welcome Hero</div>
+        <div class="glass-card" style="padding:10px;cursor:pointer;" onclick="closeModal('gallery-modal');goToScene('stop-1')"><strong>lantern-close.jpg</strong><br/>Stop 1 Boat</div>
+        <div class="glass-card" style="padding:10px;cursor:pointer;" onclick="closeModal('gallery-modal');goToScene('stop-2')"><strong>cheek-kiss.jpg</strong><br/>Stop 2 Arch</div>
+        <div class="glass-card" style="padding:10px;cursor:pointer;" onclick="closeModal('gallery-modal');goToScene('stop-3')"><strong>hug-warmth.jpg</strong><br/>Stop 3 Drive-In</div>
+        <div class="glass-card" style="padding:10px;cursor:pointer;" onclick="closeModal('gallery-modal');goToScene('stop-5')"><strong>bonfire-glow.jpg</strong><br/>Stop 5 Bonfire</div>
+        <div class="glass-card" style="padding:10px;cursor:pointer;" onclick="closeModal('gallery-modal');goToScene('stop-6')"><strong>fireflies-table.jpg</strong><br/>Stop 6 Lyric</div>
+        <div class="glass-card" style="padding:10px;cursor:pointer;" onclick="closeModal('gallery-modal');goToScene('stop-7')"><strong>starlight-sparks.jpg</strong><br/>Stop 7 Galaxy</div>
+        <div class="glass-card" style="padding:10px;cursor:pointer;" onclick="closeModal('gallery-modal');goToScene('stop-9')"><strong>lip-prints.jpg</strong><br/>Stop 9 Bonus</div>
+        <div class="glass-card" style="padding:10px;cursor:pointer;" onclick="closeModal('gallery-modal');goToScene('finale')"><strong>midnight-close.jpg</strong><br/>Finale 2027</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="wishes-modal" class="modal-backdrop" onclick="if(event.target===this)closeModal('wishes-modal')">
+    <div class="modal-box" style="text-align:center;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 class="font-display" style="color:var(--gold);">💌 2027 Blessings for Bubu</h3>
+        <button class="btn-ghost" onclick="closeModal('wishes-modal')">✕</button>
+      </div>
+      <div class="glass-card" style="margin-bottom:14px;">
+        <p id="wish-quote" class="font-serif" style="font-style:italic;font-size:18px;color:var(--gold);">“2027 mein mere shundru ko har din sukoon, mast neend, aur badi kamyabi mile.”</p>
+      </div>
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+        <button class="btn-luxury" onclick="nextWishQuote()">Next Blessing ✨</button>
+        <button class="btn-ghost" onclick="copyWishQuote()">Copy Line 📋</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    const SCENES = ['welcome', 'stop-1', 'stop-2', 'stop-3', 'stop-4', 'finale'];
-    const LABELS = { welcome: 'Start', 'stop-1': '1·Boat', 'stop-2': '2·Aura', 'stop-3': '3·Drive', 'stop-4': '4·Frame', finale: 'Finale' };
-    let current = 'welcome';
+    const QUEST = [
+      ['welcome','Start'],['prologue-a','Ticket'],['stop-1','1·Boat'],['stop-2','2·Kiss'],['stop-3','3·Drive'],
+      ['stop-4','4·Chess'],['stop-5','5·Vinyl'],['stop-6','6·Lyric'],['stop-7','7·Galaxy'],['stop-8','8·Portrait'],
+      ['stop-9','9·Bonus'],['stop-10','10·Letter'],['finale','Finale']
+    ];
+    const GUIDES = {
+      'prologue-a':['🎟️','Golden Ticket','Tear karo aur andar aao!'],
+      'prologue-b':['💛','Energy Sync','2 second ring dabaye rakho!'],
+      'stop-1':['⛵','Boat Quest','5 pearls collect karo!'],
+      'stop-2':['🌸','Cheek-Kiss','Cute keepsake dekho!'],
+      'stop-3':['🎰','Slot Time','Boost spin karo!'],
+      'stop-4':['♟️','Games & Aura','Chess, snooker & scratch cards try karo!'],
+      'stop-5':['🎧','Vinyl Lounge','Vinyls dabao!'],
+      'stop-6':['🫧','Lyric Stage','Bubbles phodo!'],
+      'stop-7':['🌌','Heart Galaxy','Secrets unlock karo!'],
+      'stop-8':['🖼️','Portrait','52 languages tribute!'],
+      'stop-9':['🎀','Wishing Tree','2027 prayers padho!'],
+      'stop-10':['🍾','Royal Letter','Wax seal crack karo!'],
+      'finale':['🎆','Happy 2027','VIP Pass ready hai!']
+    };
+    const WISH_QUOTES = [
+      '“2027 mein mere shundru ko har din sukoon, mast neend, aur badi kamyabi mile.”',
+      '“Bina stress, bina drama—sirf pure respect, warmth, aur unstoppable wins.”',
+      '“Aapki khamosh mehnat ka phal ab sabke saamne chamkega, Bubu.”',
+      '“Door akhiyon se jaayein na… naya saal aapke saath aur khoobsurat ho.”',
+      '“Always rooting for you—kaju katli jaisa sweet dil aur Flynn Rider jaisa charm.”'
+    ];
+    const DUA_BURSTS = [
+      '🤲 Dua: “Rab tumhari har mushkil ko aasaan kare aur 2027 mein har darwaza khol de!”',
+      '🛡️ Blessing: “Har buri nazar, har stress aur har thakaan tumse koson door rahe, Bubu!”',
+      '👑 Barkat: “Jo bhi haath lagao usmein izzat, kamyabi aur beinteha sukoon mile!”',
+      '🌙 Sukoon: “Raaton ki neend gehri ho aur subah har baar ek nayi jeet ke saath aaye!”'
+    ];
+    const THEMES = ['midnight-gold','crimson-rose','starlight-navy'];
+    let current='welcome', stamps=new Set(), audioOn=false, wishIdx=0, duaIdx=0;
 
-    function toast(msg) {
-      const el = document.getElementById('toast-bar');
-      el.textContent = msg; el.classList.add('show');
-      clearTimeout(window.__t); window.__t = setTimeout(() => el.classList.remove('show'), 2600);
+    function toast(msg){ const t=document.getElementById('toast-bar'); t.textContent=msg; t.classList.add('show'); clearTimeout(window.__tt); window.__tt=setTimeout(()=>t.classList.remove('show'),2600); }
+    function openModal(id){ document.getElementById(id)?.classList.add('open'); }
+    function closeModal(id){ document.getElementById(id)?.classList.remove('open'); }
+    function toggleMusicDock(){ document.getElementById('music-dock')?.classList.toggle('hidden-dock'); }
+    function cycleTheme(){ const cur=document.documentElement.getAttribute('data-theme')||'midnight-gold'; const next=THEMES[(THEMES.indexOf(cur)+1)%THEMES.length]; document.documentElement.setAttribute('data-theme',next); toast('🎨 Theme: '+next); }
+    function setAudioVolume(v){ const a=document.getElementById('bg-song'); if(a) a.volume=Number(v); document.getElementById('volume-pct').textContent=Math.round(v*100)+'%'; }
+    function selectAudioSource(type){ const a=document.getElementById('bg-song'); if(!a)return; a.src=type==='local'?'song.mp3':'https://files.catbox.moe/44i62m.mp3'; a.play().then(()=>{audioOn=true;document.getElementById('audio-state').textContent='Playing';toast('🎶 Song playing!');}).catch(()=>toast('Tap again to play')); }
+    function toggleAudio(){ const a=document.getElementById('bg-song'); if(!a)return; if(a.paused){ a.play().then(()=>{audioOn=true;document.getElementById('audio-state').textContent='Playing';}).catch(()=>toast('Tap to allow audio')); } else { a.pause(); audioOn=false; document.getElementById('audio-state').textContent='Muted'; } }
+    function startExperience(){ const a=document.getElementById('bg-song'); if(a&&a.paused) a.play().catch(()=>{}); WelcomeFW.megaBlast(); goToScene('prologue-a'); }
+    function nextWishQuote(){ wishIdx=(wishIdx+1)%WISH_QUOTES.length; document.getElementById('wish-quote').textContent=WISH_QUOTES[wishIdx]; }
+    function copyWishQuote(){ navigator.clipboard?.writeText(WISH_QUOTES[wishIdx]).then(()=>toast('📋 Copied!')); }
+
+    function renderQuest(){ document.getElementById('quest-bar').innerHTML=QUEST.map(([id,lbl])=>`<button class="quest-step ${id===current?'active-quest':''}" onclick="goToScene('${id}')">${lbl}</button>`).join(''); }
+    function renderPassport(){
+      document.getElementById('stamp-count').textContent=stamps.size;
+      document.getElementById('passport-grid').innerHTML=Array.from({length:10},(_,i)=>`<div class="stamp-slot ${stamps.has(i+1)?'stamped':''}"><strong>#${i+1}</strong><span>${stamps.has(i+1)?'Unlocked':'Pending'}</span></div>`).join('');
     }
-    function toggleMusicDock() { document.getElementById('music-dock').classList.toggle('hidden-dock'); }
-    function toggleAudio() {
-      const a = document.getElementById('bg-song');
-      if (a.paused) { a.volume = 0.85; a.play().then(() => toast('🎶 Door Akhiyon Se playing!')).catch(() => toast('Tap again to allow audio')); }
-      else { a.pause(); toast('⏸️ Paused'); }
-    }
-    function startExperience() {
-      const a = document.getElementById('bg-song');
-      a.volume = 0.85; a.play().catch(() => {});
-      goToScene('stop-1');
-    }
-    function renderQuest() {
-      document.getElementById('quest-bar').innerHTML = SCENES.map(id =>
-        `<button class="quest-step ${id === current ? 'active-quest' : ''}" onclick="goToScene('${id}')">${LABELS[id]}</button>`
-      ).join('');
-    }
-    function goToScene(id) {
-      current = id;
-      document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
-      document.getElementById('scene-' + id)?.classList.add('active');
-      document.getElementById('chapter-pill').textContent = id.toUpperCase();
+    function goToScene(id){
+      document.querySelectorAll('.scene').forEach(s=>s.classList.remove('active'));
+      document.getElementById('scene-'+id)?.classList.add('active');
+      current=id; window.scrollTo({top:0,behavior:'smooth'});
+      document.getElementById('chapter-pill').textContent=id.toUpperCase().replace('-',' ');
+      const m=id.match(/stop-(\d+)/); if(m){ stamps.add(Number(m[1])); renderPassport(); }
       renderQuest();
-      if (id === 'stop-1') Yacht.start();
-    }
-    const THEMES = ['midnight-gold', 'crimson-rose', 'starlight-navy'];
-    function cycleTheme() {
-      const cur = document.documentElement.getAttribute('data-theme') || 'midnight-gold';
-      const next = THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length];
-      document.documentElement.setAttribute('data-theme', next);
-      toast('🎨 Theme: ' + next);
+      if(GUIDES[id]){ const [em,ti,tx]=GUIDES[id]; document.getElementById('bg-emoji').textContent=em; document.getElementById('bg-title').textContent=ti; document.getElementById('bg-text').textContent=tx; document.getElementById('big-guide-popup').classList.add('open'); }
+      if(id==='welcome') WelcomeFW.start();
+      if(id==='stop-1') YachtGame.start();
+      if(id==='stop-4'){ ChessGame.render(); SnookerGame.start(); initScratchCards(); }
+      if(id==='stop-6') LyricStage.startBubbles();
+      if(id==='stop-7') GalaxyScene.start();
     }
 
-    const Yacht = (() => {
-      const c = document.getElementById('yacht-canvas'), g = c.getContext('2d');
-      let bx = 0.5, dir = 0, pearls = [], score = 0, running = false, t = 0;
-      window.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') dir = -1; if (e.key === 'ArrowRight') dir = 1; });
-      window.addEventListener('keyup', () => { dir = 0; });
-      function loop() {
-        if (current !== 'stop-1') { running = false; return; }
-        t += 0.04; const W = c.width, H = c.height;
-        bx = Math.max(0.1, Math.min(0.9, bx + dir * 0.02));
-        g.fillStyle = '#120d26'; g.fillRect(0, 0, W, H);
-        const boatX = bx * W, boatY = H * 0.8;
-        pearls.forEach(p => {
-          if (p.got) return; p.y += 0.005; if (p.y > 1) { p.y = 0; p.x = 0.15 + Math.random() * 0.7; }
-          const px = p.x * W, py = p.y * H;
-          g.fillStyle = '#fff5cc'; g.beginPath(); g.arc(px, py, 10, 0, Math.PI * 2); g.fill();
-          if (Math.hypot(px - boatX, py - boatY) < 55) { p.got = true; score++; document.getElementById('pearl-score').textContent = score; toast(`🐬 Pearl ${score}/5!`); }
-        });
-        g.fillStyle = '#e8c47c'; g.beginPath(); g.moveTo(boatX - 45, boatY); g.lineTo(boatX + 45, boatY); g.lineTo(boatX + 30, boatY + 18); g.lineTo(boatX - 30, boatY + 18); g.closePath(); g.fill();
-        requestAnimationFrame(loop);
-      }
-      return {
-        start() {
-          c.width = c.clientWidth || 800; c.height = 340; score = 0;
-          pearls = Array.from({ length: 5 }, (_, i) => ({ x: 0.18 + i * 0.16, y: -i * 0.2, got: false }));
-          if (!running) { running = true; loop(); }
-        },
-        steer(d) { dir = d; }
-      };
+    function spawnFloatingDua(text){
+      const el=document.createElement('div');
+      el.textContent=text;
+      el.style.cssText=`position:fixed;left:${15+Math.random()*70}%;bottom:18%;z-index:120;padding:8px 16px;border-radius:999px;background:rgba(18,12,28,0.94);border:1.5px solid var(--gold);color:#fff6de;font-size:13px;font-weight:700;pointer-events:none;transition:transform 2.2s ease-out,opacity 2.2s ease-out;`;
+      document.body.appendChild(el);
+      requestAnimationFrame(()=>{ el.style.transform='translateY(-190px) scale(1.08)'; el.style.opacity='0'; });
+      setTimeout(()=>el.remove(),2300);
+    }
+    function triggerDuaBurst(){
+      duaIdx=(duaIdx+1)%DUA_BURSTS.length;
+      document.getElementById('dua-burst-banner').textContent=DUA_BURSTS[duaIdx];
+      WelcomeFW.megaBlast();
+      ['🤲 Barkat','🛡️ Hifazat','👑 Jeet','🌙 Sukoon','✨ Noor'].forEach((c,i)=>setTimeout(()=>spawnFloatingDua(c+' 2027'),i*120));
+      toast('🤲 Dua & Blessing Burst Sent!');
+    }
+
+    const WelcomeFW=(()=>{ const c=document.createElement('canvas'), g=c.getContext('2d'); let sparks=[], run=false;
+      c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;';
+      document.body.appendChild(c);
+      function burst(x,y){ for(let i=0;i<36;i++){const a=Math.random()*6.28,s=1.2+Math.random()*4.2;sparks.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,a:1,col:i%2?'#e8c47c':'#ff5c97'});} }
+      function loop(){ if(!run)return; c.width=innerWidth; c.height=innerHeight; g.clearRect(0,0,c.width,c.height); for(let i=sparks.length-1;i>=0;i--){const s=sparks[i];s.x+=s.vx;s.y+=s.vy;s.vy+=0.04;s.a-=0.02;if(s.a<=0){sparks.splice(i,1);continue;}g.globalAlpha=s.a;g.fillStyle=s.col;g.beginPath();g.arc(s.x,s.y,2.5,0,6.28);g.fill();} requestAnimationFrame(loop); }
+      return { start(){if(!run){run=true;loop();}}, megaBlast(){ this.start(); for(let k=0;k<4;k++) setTimeout(()=>burst(innerWidth*(0.2+k*0.2),innerHeight*(0.22+Math.random()*0.25)),k*130); } };
     })();
-    renderQuest();
+
+    function tearTicket(){ document.getElementById('ticket-stub')?.classList.add('torn'); setTimeout(()=>goToScene('prologue-b'),650); }
+    (()=>{ const btn=document.getElementById('bio-ring'),prog=document.getElementById('bio-progress'); if(!btn||!prog)return; let hold=false,val=0;
+      const tick=()=>{if(!hold)return;val=Math.min(100,val+1.8);prog.style.strokeDashoffset=578-578*val/100;if(val>=100){hold=false;document.getElementById('bio-label').textContent='VERIFIED ✨';document.getElementById('bio-verified').style.display='block';return;}requestAnimationFrame(tick);};
+      btn.onpointerdown=()=>{hold=true;tick();}; btn.onpointerup=()=>{hold=false;if(val<100){val=0;prog.style.strokeDashoffset=578;}};
+    })();
+
+    const YachtGame=(()=>{ const c=document.getElementById('yacht-canvas'),g=c.getContext('2d'); let bx=0.5,dir=0,pearls=[],score=0,run=false,t=0;
+      function loop(){ if(current!=='stop-1'){run=false;return;} t+=0.03; c.width=c.clientWidth||800; c.height=300; bx=Math.max(0.1,Math.min(0.9,bx+dir*0.02));
+        g.fillStyle='#140d26'; g.fillRect(0,0,c.width,300);
+        pearls.forEach(p=>{if(p.got)return;p.y+=0.006;if(p.y>1){p.y=-0.05;p.x=0.15+Math.random()*0.7;}const px=p.x*c.width,py=p.y*300;g.fillStyle='#fff5cc';g.beginPath();g.arc(px,py,11,0,6.28);g.fill();if(Math.hypot(px-bx*c.width,py-245)<48){p.got=true;score++;document.getElementById('pearl-score').textContent=score;toast('🐬 Pearl '+score+'/5!');}});
+        const x=bx*c.width,y=245+Math.sin(t*2)*4; g.fillStyle='#a66d3f'; g.beginPath(); g.moveTo(x-45,y);g.lineTo(x+45,y);g.lineTo(x+30,y+18);g.lineTo(x-30,y+18);g.closePath(); g.fill();
+        requestAnimationFrame(loop); }
+      return { start(){score=0;document.getElementById('pearl-score').textContent='0';pearls=Array.from({length:5},(_,i)=>({x:0.18+i*0.16,y:-i*0.2,got:false}));if(!run){run=true;loop();}}, steer(d){dir=d;} };
+    })();
+
+    const SLOTS=['👑','✨','🔥','💖','🌙','🏆'];
+    function spinSlot(){ const r=[0,1,2].map(i=>{const e=SLOTS[Math.floor(Math.random()*SLOTS.length)];document.getElementById('reel-'+i).textContent=e;return e;}); document.getElementById('slot-output').textContent=`${r.join(' ')} — 2027 mein tumhari jeet pakki, Bubu!`; toast('🎰 Boost unlocked!'); }
+
+    const ChessGame=(()=>{ let board=['','','','','','','♕','','','','','♚','','','',''],sel=-1;
+      function render(){ const el=document.getElementById('chess-board'); el.innerHTML=board.map((p,i)=>`<div class="chess-sq ${(Math.floor(i/4)+i)%2?'chess-dark':'chess-light'} ${sel===i?'selected':''} ${sel===6&&i===3?'hint-target':''}" onclick="ChessGame.tap(${i})">${p}</div>`).join(''); }
+      return { render, tap(i){ if(board[i]==='♕'){sel=i;render();return;} if(sel===6&&i===3){board[6]='';board[3]='♕';sel=-1;render();document.getElementById('chess-msg').textContent='👑 Checkmate! Bubu wins 2027!';toast('♟️ Checkmate!');} } };
+    })();
+
+    const SnookerGame=(()=>{ const c=document.getElementById('snooker-canvas'),g=c.getContext('2d'); let ball={x:140,y:110,vx:0,vy:0},pocket={x:490,y:110},run=false;
+      c.onclick=()=>{ ball.vx=7.5; ball.vy=(pocket.y-ball.y)*0.03; toast('🎱 Shot fired!'); };
+      function loop(){ if(current!=='stop-4'){run=false;return;} c.width=c.clientWidth||580; c.height=220; g.fillStyle='#0a4f33'; g.fillRect(0,0,c.width,220);
+        ball.x+=ball.vx; ball.y+=ball.vy; ball.vx*=0.985; ball.vy*=0.985;
+        g.fillStyle='#051e14'; g.beginPath(); g.arc(pocket.x,pocket.y,18,0,6.28); g.fill();
+        g.fillStyle='#fff'; g.beginPath(); g.arc(ball.x,ball.y,11,0,6.28); g.fill();
+        if(Math.hypot(ball.x-pocket.x,ball.y-pocket.y)<22){ball.vx=0;ball.vy=0;document.getElementById('snooker-msg').textContent='🏆 Clean Pocket! Sharp mind, Bubu!';}
+        requestAnimationFrame(loop); }
+      return { start(){if(!run){run=true;loop();}}, reset(){ball={x:140,y:110,vx:0,vy:0};document.getElementById('snooker-msg').textContent='Tap the table to shoot.';} };
+    })();
+
+    const AURA=[['Sharp Focus','Har shot mein clarity.'],['Silent Grit','Bina shor machaye sab sambhalna.'],['Rare Heart','Sabse genuine aur protective.']];
+    function unlockAura(i,el){ el.classList.add('unlocked'); document.getElementById('aura-title').textContent=AURA[i][0]; document.getElementById('aura-desc').textContent=AURA[i][1]; toast('✨ Aura unlocked!'); }
+
+    function initScratchCards(){ const g=document.getElementById('scratch-grid'); if(g.children.length)return; const txt=['2027 = Sukoon','No Drama, Pure Love','Always Rooting for You','1 of 1 Bubu Energy'];
+      g.innerHTML=txt.map((t,i)=>`<div class="scratch-card"><span>${t}</span><canvas class="scratch-canvas" data-i="${i}"></canvas></div>`).join('');
+      g.querySelectorAll('canvas').forEach(c=>{c.width=c.parentElement.offsetWidth||220;c.height=132;const ctx=c.getContext('2d');ctx.fillStyle='#d4a64a';ctx.fillRect(0,0,c.width,132);let d=false,hits=0;c.onpointerdown=()=>d=true;window.onpointerup=()=>d=false;c.onpointermove=e=>{if(!d)return;const r=c.getBoundingClientRect();ctx.globalCompositeOperation='destination-out';ctx.beginPath();ctx.arc(e.clientX-r.left,e.clientY-r.top,22,0,6.28);ctx.fill();hits++;if(hits>30){c.style.opacity='0';c.style.pointerEvents='none';}};});
+    }
+
+    const VINYLS=[['Track 01','“Tumhari muskaan mera favorite signal hai.”'],['Track 02','“Bina bole bhi tumhara saath kaafi hai.”'],['Track 03','“2027 mein bas mast neend aur jeet.”'],['Track 04','“Door akhiyon se jaayein na…”']];
+    document.getElementById('vinyl-rack').innerHTML=VINYLS.map(([t,n])=>`<button class="btn-ghost" onclick="document.getElementById('vinyl-disc').classList.add('spinning');document.getElementById('vinyl-note').textContent='${n}';">💿 ${t}</button>`).join('');
+
+    const LyricStage=(()=>{ const lines=['Taare bhi luk chup jaate hain…','Door akhiyon se jaayein na…','Tere bina haaye jiya na jaaye…','Happy 2027, Bubu 💖']; let i=0,pct=0;
+      function startBubbles(){ const st=document.getElementById('lyric-stage'); for(let k=0;k<6;k++){const b=document.createElement('div');b.className='bubble-item';b.textContent=['💖 Bubu','✨ 2027','👑 Shundru'][k%3];b.style.left=(12+Math.random()*76)+'%';b.style.animationDuration=(4+Math.random()*2.5)+'s';b.onclick=()=>{b.remove();pct=Math.min(100,pct+20);document.getElementById('hormone-bar').style.width=pct+'%';document.getElementById('hormone-pct').textContent=pct+'%';toast('🫧 Popped!');};st.appendChild(b);setTimeout(()=>b.remove(),6500);} }
+      return { start(){document.getElementById('lyric-display').textContent=lines[i++%lines.length];startBubbles();}, startBubbles };
+    })();
+
+    const GalaxyScene=(()=>{ const c=document.getElementById('galaxy-canvas'),g=c.getContext('2d'); let rot=0,run=false,hits=0;
+      const pts=Array.from({length:8},(_,i)=>({a:i/8*6.28,t:['Sukoon','Jeet','Pyaar','Mast Neend','Glow','Magic','Trust','2027'][i]}));
+      c.onclick=()=>{hits++;document.getElementById('galaxy-card').textContent=`💖 Secret #${hits}: ${pts[hits%pts.length].t} unlocked!`;toast('💖 Secret unlocked!');};
+      function loop(){if(current!=='stop-7'){run=false;return;}rot+=0.01;c.width=c.clientWidth||700;c.height=300;g.fillStyle='#070612';g.fillRect(0,0,c.width,300);pts.forEach(p=>{const x=c.width/2+Math.cos(p.a+rot)*120,y=150+Math.sin(p.a+rot)*70;g.font='24px serif';g.fillText('💛',x,y);});requestAnimationFrame(loop);}
+      return { start(){if(!run){run=true;loop();}} };
+    })();
+
+    document.getElementById('ribbon-grid').innerHTML=['Peace','Wins','Health','Joy','Calm Nights'].map(w=>`<button class="btn-ghost" onclick="document.getElementById('prayer-display').textContent='🎀 2027 Prayer: Unlimited '+this.textContent+' for Bubu!'">🎀 ${w}</button>`).join('');
+    function crackSeal(){ document.getElementById('wax-stage').style.display='none'; document.getElementById('royal-letter').style.display='block'; }
+
+    window.onload = () => {
+      renderQuest();
+      renderPassport();
+      WelcomeFW.start();
+      setTimeout(() => triggerDuaBurst(), 800);
+    };
   </script>
 </body>
 </html>
